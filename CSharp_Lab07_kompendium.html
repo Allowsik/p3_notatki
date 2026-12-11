@@ -1,0 +1,580 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lab 7 · Refleksja — kompendium C#</title><style>*{box-sizing:border-box} :root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#17243a;--muted:#526079;--border:#dce3ed;--accent:#175b9e;--accentbg:#e7f1ff;--note:#f2f5fa;--code:#142137;--codet:#e6edf7} :root.dark{color-scheme:dark;--bg:#101724;--panel:#172233;--ink:#edf3ff;--muted:#b3c1d5;--border:#334258;--accent:#92c7ff;--accentbg:#20374f;--note:#233044;--code:#0b1220;--codet:#e6edf7} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.56 system-ui,-apple-system,Segoe UI,sans-serif} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} .top{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:12px} .brand{font-weight:800;white-space:nowrap;letter-spacing:-.03em}.search{flex:1;min-width:80px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit} button{cursor:pointer;border:1px solid var(--border);background:var(--panel);color:var(--ink);padding:8px 11px;border-radius:7px;font:inherit;white-space:nowrap} button:hover{border-color:var(--accent)} .layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:30px;padding:25px} aside{position:sticky;top:85px;height:calc(100vh - 105px);overflow:auto;align-self:start;padding:5px 8px} aside h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0} aside a{display:block;color:var(--ink);font-size:13px;padding:8px;border-radius:6px;line-height:1.35} aside a:hover{background:var(--accentbg);text-decoration:none} main{max-width:1050px;min-width:0} .hero{border-bottom:1px solid var(--border);padding:15px 0 25px;margin-bottom:25px} .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase} h1{font-size:clamp(28px,4vw,47px);line-height:1.08;letter-spacing:-.045em;margin:10px 0} h2{font-size:24px;letter-spacing:-.03em;margin:0} h3{font-size:17px;margin:0 0 8px;letter-spacing:-.015em} p{margin:8px 0}.muted,.sectionhead p,.desc{color:var(--muted)} .quick{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.quick a{padding:7px 10px;background:var(--accentbg);border-radius:6px;font-size:13px;font-weight:650} section{scroll-margin-top:85px;margin:30px 0 40px}.sectionhead{margin-bottom:14px}.recipe{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:18px;margin:12px 0;min-width:0} .codewrap{position:relative;margin:12px 0}.copy{position:absolute;top:8px;right:8px;background:#23354f;color:#fff;border:1px solid #536781;font-size:12px;padding:5px 9px} pre{margin:0;background:var(--code);color:var(--codet);border-radius:7px;padding:16px;padding-top:38px;overflow:auto;tab-size:4;line-height:1.52;font-size:13px} code{font-family:Consolas,Monaco,'Courier New',monospace}.comment{color:#9db6a4}.kw{color:#91c7ff}.str{color:#f3c68f}.note{font-size:13px;padding:10px 12px;background:var(--note);border-left:3px solid var(--accent);border-radius:3px}.alt{border-top:1px solid var(--border);margin-top:12px;padding-top:10px}.alt summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent)} .notice{border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--panel);font-size:13px}.count{font-size:12px;color:var(--muted);white-space:nowrap} .hidden{display:none!important}.sources a{overflow-wrap:anywhere}.sources li{margin:6px 0}.footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font-size:13px} #noresults{padding:30px 0}.checklist label{display:block;padding:4px 0} @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);padding:16px;gap:0} aside{position:static;height:auto;display:none}.top{padding:10px;flex-wrap:wrap}.brand{font-size:13px}.count{display:none}.hero{padding-top:5px}.recipe{padding:13px} pre{font-size:12px}} @media print{.top,aside,.quick,.copy,button{display:none!important}.layout{display:block;padding:0}.recipe{break-inside:avoid;border:1px solid #bbb}pre{white-space:pre-wrap;background:#f1f1f1;color:#111;overflow:visible;padding:10px}details{display:block}details>summary{display:none}details:not([open])>*:not(summary){display:block} .comment,.kw,.str{color:inherit} body{background:white;color:black}}</style></head><body><div class="top"><span class="brand">C# / LAB 07</span><input id="q" class="search" type="search" placeholder="Szukaj: singleton, TryParse, atrybut, Invoke… ( / )" aria-label="Szukaj w kompendium"><span class="count" id="count"></span><button id="clear">Wyczyść</button><button id="theme" aria-label="Zmień motyw">Motyw</button><button id="expand">Rozwiń warianty</button></div><div class="layout"><aside><h4>Spis treści</h4><a href="#start">00 · Szybki start</a><a href="#di">01 · MiniDI — rzeczywiste zadanie</a><a href="#attributes">02 · Atrybuty</a><a href="#types">03 · Type, Assembly, filtrowanie</a><a href="#members">04 · Właściwości, pola, metody</a><a href="#construct">05 · Konstruktory i generyki</a><a href="#parse">06 · Parsowanie i wypełnianie obiektów</a><a href="#sharp">07 · SharpArgs — oficjalny przykład</a><a href="#tests">08 · MiniTest i PluginManager</a><a href="#collections">09 · Kolekcje, LINQ, błędy</a><a href="#sources">Źródła i ograniczenia</a><h4>Skróty</h4><p class="muted">/ — wyszukiwanie<br>Esc — wyczyść<br>Ctrl+F — szukaj w stronie</p></aside><main><div class="hero"><div class="eyebrow">Programowanie 3 · MiNI PW · pomoc laboratoryjna</div><h1>Assembly i refleksja</h1><p class="muted">Praktyczne przepisy C# do pracy na dostarczonym kodzie. Zacznij od MiniDI lub wyszukaj operację z polecenia.</p><div class="quick"><a href="#di">MiniDI</a><a href="#attributes">Atrybut</a><a href="#types">Assembly</a><a href="#members">SetValue / Invoke</a><a href="#construct">Konstruktor</a><a href="#parse">TryParse</a><a href="#sharp">SharpArgs</a><a href="#tests">MiniTest</a><a href="#collections">LINQ / błędy</a></div><div class="notice"><b>Jak korzystać:</b> wpisz nazwę metody lub słowo z polecenia, skopiuj wzorzec, dostosuj nazwy i wyjątki do projektu, uruchom testy. Wszystkie fragmenty i wyszukiwanie działają offline.</div></div><p id="noresults" hidden>Brak wyników. Spróbuj np. „GetCustomAttribute”, „konstruktor” albo „singleton”.</p><section data-searchable id="start"><header class="sectionhead"><h2>00 · Szybki start</h2><p>Najpierw rozpoznaj, co dostałeś i co masz zwrócić. Nie przebudowuj projektu.</p></header><article class="recipe" data-tags="using STAGE1 STAGE2 STAGE3 test"><h3>Importy i plan na 40 minut</h3><p class="desc">Wklej tylko brakujące usingi. Przejrzyj TODO, sygnatury oraz testy. W MiniDI aktywuj odpowiednie stałe w Stage.props.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>using System;
+using System.Reflection;
+using System.Linq;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Runtime.Loader;
+using System.IO;</code></pre></div><p class=note><b>Uwaga:</b> 0–5 min: przeczytaj testy i polecenie; 5–15: atrybuty i filtrowanie; 15–30: główna logika; 30–40: testy. Nie zmieniaj nazw ani typów wymaganych przez gotowy kod.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>dotnet build
+dotnet test
+// W terminalu, bez znaków komentarza.</code></pre></div></details></article><article class="recipe" data-tags="typeof GetType GetProperties GetMethods"><h3>Mapa refleksji</h3><p class="desc">Type opisuje typ; Info opisuje członka; dopiero GetValue/Invoke operuje na konkretnym obiekcie.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>Type t = obj.GetType();             // typ istniejącego obiektu
+Type known = typeof(Student);       // typ znany w kodzie
+Assembly asm = t.Assembly;          // zestaw zawierający typ
+PropertyInfo[] props = t.GetProperties();
+MethodInfo[] methods = t.GetMethods();
+FieldInfo[] fields = t.GetFields();
+ConstructorInfo[] ctors = t.GetConstructors();
+Type[] interfaces = t.GetInterfaces();</code></pre></div><p class=note><b>Uwaga:</b> Nie myl p.GetType() (typ metadanych PropertyInfo) z p.PropertyType (typ wartości).</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>Type generic = typeof(T); // wewnątrz metody generycznej
+Assembly current = Assembly.GetExecutingAssembly();</code></pre></div></details></article></section><section data-searchable id="di"><header class="sectionhead"><h2>01 · MiniDI — rzeczywiste zadanie</h2><p>Na podstawie zdjęcia zadania: 1,5 pkt rejestracja, 2 pkt Resolve, 1,5 pkt singleton. Bonus: cykle. Nazwa członka rejestracji ImplementationType jest przykładowa; dopasuj do szkieletu.</p></header><article class="recipe" data-tags="atrybut ServiceType Singleton"><h3>1a · ServiceAttribute</h3><p class="desc">Atrybut tylko dla klas. Typ usługi jest argumentem pozycyjnym, Singleton parametrem nazwanym.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>[AttributeUsage(AttributeTargets.Class)]
+public class ServiceAttribute : Attribute
+{
+    public Type ServiceType { get; } // tylko do odczytu
+    public bool Singleton { get; set; } // w szkielecie już istnieje
+
+    public ServiceAttribute(Type serviceType)
+    {
+        ServiceType = serviceType;
+    }
+}
+// Użycie: [Service(typeof(ILogger), Singleton = true)]</code></pre></div><p class=note><b>Uwaga:</b> Nie deklaruj ponownie Singleton, jeśli jest już w kodzie.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Jeśli polecenie zabrania dziedziczenia atrybutu:
+[AttributeUsage(AttributeTargets.Class, Inherited = false)]</code></pre></div></details></article><article class="recipe" data-tags="RegisterAll GetCustomAttribute IsAssignableFrom"><h3>1b · RegisterAll(Assembly)</h3><p class="desc">Skanujesz typy, pobierasz jeden atrybut, sprawdzasz zgodność i rejestrujesz.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public void RegisterAll(Assembly assembly)
+{
+    foreach (Type t in assembly.GetTypes())
+    {
+        var attr = t.GetCustomAttribute&lt;ServiceAttribute&gt;();
+        if (attr == null) continue; // brak oznaczenia
+
+        // Czy implementację t można przypisać do typu usługi?
+        if (!attr.ServiceType.IsAssignableFrom(t))
+            throw new InvalidOperationException();
+
+        Register(attr.ServiceType, t, attr.Singleton);
+    }
+}</code></pre></div><p class=note><b>Uwaga:</b> GetCustomAttributes (z s) zwraca kolekcję; nie ma ona ServiceType ani Singleton. Kierunek: usługa.IsAssignableFrom(implementacja).</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Gdy dopuszczono wiele atrybutów na klasę:
+foreach (var a in t.GetCustomAttributes&lt;ServiceAttribute&gt;())
+{
+    if (!a.ServiceType.IsAssignableFrom(t))
+        throw new InvalidOperationException();
+    Register(a.ServiceType, t, a.Singleton);
+}</code></pre></div></details></article><article class="recipe" data-tags="rekurencja DI constructor ParameterInfo"><h3>2 · Resolve(Type service)</h3><p class="desc">Pobierz rejestrację, jedyny publiczny konstruktor, typy parametrów i rozwiąż je rekurencyjnie.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public object Resolve(Type service)
+{
+    if (!_registrations.TryGetValue(service, out var reg))
+        throw new InvalidOperationException();
+
+    // DOPASUJ nazwę ImplementationType do rekordu w szkielecie!
+    ConstructorInfo ctor = reg.ImplementationType
+        .GetConstructors().Single();
+    ParameterInfo[] parameters = ctor.GetParameters();
+    object[] args = new object[parameters.Length];
+
+    for (int i = 0; i &lt; parameters.Length; i++)
+    {
+        // Zależność może mieć swoje własne zależności.
+        args[i] = Resolve(parameters[i].ParameterType);
+    }
+    // Konstruktor bez parametrów: args jest pustą tablicą.
+    return ctor.Invoke(args);
+}</code></pre></div><p class=note><b>Uwaga:</b> Warunek końcowy rekurencji: konstruktor bez parametrów, więc pętla nie wykonuje się ani razu. Single() rzuca wyjątek przy 0 lub &gt;1 elementach, zgodnie z wymogiem jedynego konstruktora.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Zamiennik pętli: LINQ
+object[] args = ctor.GetParameters()
+    .Select(p =&gt; Resolve(p.ParameterType)).ToArray();
+return ctor.Invoke(args);</code></pre></div></details></article><article class="recipe" data-tags="singleton cache transient dictionary"><h3>3 · Singleton: pełna wersja Resolve</h3><p class="desc">Cache po typie usługi. Jeśli już istnieje, zwróć go PRZED rozwiązywaniem zależności.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public object Resolve(Type service)
+{
+    if (!_registrations.TryGetValue(service, out var reg))
+        throw new InvalidOperationException();
+
+    if (reg.Singleton &amp;&amp;
+        _singletons.TryGetValue(service, out var cached))
+        return cached; // dokładnie ta sama referencja
+
+    var ctor = reg.ImplementationType.GetConstructors().Single();
+    var args = ctor.GetParameters()
+        .Select(p =&gt; Resolve(p.ParameterType)).ToArray();
+    object obj = ctor.Invoke(args);
+
+    if (reg.Singleton)
+        _singletons[service] = obj; // zapisz dopiero po sukcesie
+    return obj;
+}</code></pre></div><p class=note><b>Uwaga:</b> Użyj istniejącego słownika. Nie twórz go w Resolve: traciłby zawartość przy każdym wywołaniu. Nie jest to kontener wielowątkowy.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Przykładowy typ pola, jeśli nie jest dostarczone:
+private readonly Dictionary&lt;Type, object&gt; _singletons = new();
+// Sprawdzenie tożsamości:
+bool same = ReferenceEquals(Resolve(service), Resolve(service));</code></pre></div></details></article><article class="recipe" data-tags="HashSet cycle StackOverflowException ChickenService EggService"><h3>Bonus · cykliczne zależności</h3><p class="desc">Jeżeli usługa znajduje się już na aktualnej ścieżce rekurencji, wykryto cykl.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>private readonly HashSet&lt;Type&gt; _resolving = new();
+
+public object Resolve(Type service)
+{
+    if (!_registrations.TryGetValue(service, out var reg))
+        throw new InvalidOperationException();
+    if (reg.Singleton &amp;&amp; _singletons.TryGetValue(service, out var cached))
+        return cached;
+    if (!_resolving.Add(service))
+        throw new InvalidOperationException(&quot;Circular dependency&quot;);
+    try
+    {
+        var ctor = reg.ImplementationType.GetConstructors().Single();
+        var args = ctor.GetParameters()
+            .Select(p =&gt; Resolve(p.ParameterType)).ToArray();
+        object obj = ctor.Invoke(args);
+        if (reg.Singleton) _singletons[service] = obj;
+        return obj;
+    }
+    finally
+    {
+        _resolving.Remove(service); // również w przypadku wyjątku
+    }
+}</code></pre></div><p class=note><b>Uwaga:</b> Nie używaj zbioru „wszystkie kiedykolwiek odwiedzone”. Wspólna zależność w dwóch gałęziach to nie cykl. Bonus rób po podstawowych testach.</p></article></section><section data-searchable id="attributes"><header class="sectionhead"><h2>02 · Atrybuty</h2><p>Rozpoznaj, czy polecenie oczekuje argumentów pozycyjnych, nazwanych, wielu atrybutów lub dziedziczenia.</p></header><article class="recipe" data-tags="AttributeUsage NamedArgument"><h3>Własny atrybut — wzorzec</h3><p class="desc">Pozycyjne argumenty definiujesz w konstruktorze. Nazwane jako publiczne właściwości z setterem (lub publiczne pola).</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>[AttributeUsage(AttributeTargets.Method, AllowMultiple = false)]
+public class CommandAttribute : Attribute
+{
+    public string Name { get; }
+    public bool Enabled { get; set; } = true;
+    public CommandAttribute(string name) { Name = name; }
+}
+// [Command(&quot;hello&quot;, Enabled = false)]</code></pre></div><p class=note><b>Uwaga:</b> Argumenty atrybutów muszą być dozwolonymi stałymi, typeof lub odpowiednimi tablicami; nie przekazujesz dowolnych obiektów.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Opcjonalny argument pozycyjny (inne API):
+public CommandAttribute(string name, bool enabled = true)
+{
+    Name = name; Enabled = enabled;
+}
+// [Command(&quot;hello&quot;, false)]</code></pre></div></details></article><article class="recipe" data-tags="GetCustomAttributes attr null"><h3>Odczyt i filtrowanie atrybutów</h3><p class="desc">Jedna instancja, wiele instancji lub wyłącznie sprawdzenie obecności.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var a = member.GetCustomAttribute&lt;MyAttribute&gt;();
+if (a == null) return; // brak atrybutu
+Console.WriteLine(a.Name);
+
+// Czy istnieje? Nie musisz pobierać obiektu:
+bool marked = member.IsDefined(typeof(MyAttribute), inherit: false);
+
+// Wszystkie atrybuty danego typu (np. DataRow):
+foreach (var row in member.GetCustomAttributes&lt;DataRowAttribute&gt;())
+    Console.WriteLine(row);</code></pre></div><p class=note><b>Uwaga:</b> GetCustomAttribute może rzucić AmbiguousMatchException przy wielu pasujących atrybutach. Dziedziczenie atrybutów zależy od AttributeUsage oraz API; przy właściwościach/zdarzeniach zwróć uwagę na specyfikę inherit.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var markedMethods = t.GetMethods()
+    .Where(m =&gt; m.IsDefined(typeof(MyAttribute), false));</code></pre></div></details></article><article class="recipe" data-tags="AllowMultiple marker DataRow"><h3>DataRow, marker, cele atrybutów</h3><p class="desc">Marker nie musi mieć żadnych pól. Atrybut wielokrotny stosuj dla danych testowych.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>[AttributeUsage(AttributeTargets.Class)]
+public class TestClassAttribute : Attribute { }
+
+[AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
+public class DataRowAttribute : Attribute
+{
+    public object?[] Data { get; }
+    public string? Description { get; set; }
+    public DataRowAttribute(params object?[] data) { Data = data; }
+}
+// [DataRow(2, 3, 5)]
+// [DataRow(1, 1, 2, Description = &quot;basic&quot;)]</code></pre></div><p class=note><b>Uwaga:</b> Cele: Class, Method, Property, Field, Constructor, Parameter, Assembly. Łącz przez |. Dopasuj nazwy i sygnatury do testów.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]</code></pre></div></details></article></section><section data-searchable id="types"><header class="sectionhead"><h2>03 · Type, Assembly, filtrowanie</h2><p>Typ bazowy i interfejs to nie to samo. Zwróć uwagę na kierunek IsAssignableFrom.</p></header><article class="recipe" data-tags="IsSubclassOf IsAssignableFrom IsClass IsAbstract"><h3>Sprawdzanie typów — gotowe warunki</h3><p class="desc">Wybierz warunek zgodny z poleceniem; nie dodawaj filtrów, jeśli zmieniają wymagane zachowanie.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>bool isBool = t == typeof(bool);
+bool derives = t.IsSubclassOf(typeof(Plugin)); // ścisłe dziedziczenie
+bool assignable = typeof(IService).IsAssignableFrom(t);
+bool concrete = t.IsClass &amp;&amp; !t.IsAbstract;
+bool closed = !t.ContainsGenericParameters;
+bool hasCtor = t.GetConstructor(Type.EmptyTypes) != null;
+bool isGeneric = t.IsGenericType;
+bool isEnum = t.IsEnum;
+bool isNullable = Nullable.GetUnderlyingType(t) != null;
+bool valueType = t.IsValueType;
+bool matchesObject = t.IsInstanceOfType(obj);</code></pre></div><p class=note><b>Uwaga:</b> IsSubclassOf nie wykrywa implementacji interfejsu i zwraca false dla identycznego typu. IsAssignableFrom obejmuje także identyczny typ.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Dla znanego obiektu, nie Type:
+if (obj is IService svc) { /* używaj svc */ }
+// Bezpieczne rzutowanie referencji:
+var plugin = obj as Plugin; // null przy niedopasowaniu</code></pre></div></details></article><article class="recipe" data-tags="Assembly PluginManager GetTypes"><h3>Skanowanie assembly i tworzenie instancji</h3><p class="desc">Przykład z PluginManager. Pomijaj typy, których nie da się skonstruować.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public static List&lt;Plugin&gt; Load(Assembly asm)
+{
+    var result = new List&lt;Plugin&gt;();
+    foreach (Type t in asm.GetTypes())
+    {
+        if (!t.IsSubclassOf(typeof(Plugin))) continue;
+        if (t.IsAbstract || t.ContainsGenericParameters) continue;
+        if (t.GetConstructor(Type.EmptyTypes) == null) continue;
+        result.Add((Plugin)Activator.CreateInstance(t)!);
+    }
+    return result;
+}</code></pre></div><p class=note><b>Uwaga:</b> GetTypes obejmuje także typy niepubliczne. GetExportedTypes ogranicza się do typów eksportowanych. ! wycisza ostrzeżenie nullable, nie sprawdza wartości w runtime.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var plugins = asm.GetTypes()
+    .Where(t =&gt; t.IsSubclassOf(typeof(Plugin)) &amp;&amp; !t.IsAbstract
+        &amp;&amp; !t.ContainsGenericParameters
+        &amp;&amp; t.GetConstructor(Type.EmptyTypes) != null)
+    .Select(t =&gt; (Plugin)Activator.CreateInstance(t)!).ToList();</code></pre></div></details></article><article class="recipe" data-tags="DLL AssemblyLoadContext GetExecutingAssembly"><h3>Skąd wziąć assembly? DLL i AssemblyLoadContext</h3><p class="desc">W MiniTest oficjalnie oczekiwany jest kontekst collectible. Ładuj zaufane biblioteki.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>Assembly current = Assembly.GetExecutingAssembly();
+Assembly fromType = typeof(Plugin).Assembly;
+Assembly external = Assembly.LoadFrom(Path.GetFullPath(path));
+
+// Alternatywa: osobny kontekst (MiniTest).
+var ctx = new AssemblyLoadContext(&quot;Tests&quot;, isCollectible: true);
+try
+{
+    var asm = ctx.LoadFromAssemblyPath(Path.GetFullPath(path));
+    foreach (Type t in asm.GetTypes())
+        Console.WriteLine(t.FullName);
+}
+finally { ctx.Unload(); }</code></pre></div><p class=note><b>Uwaga:</b> Unload inicjuje zwalnianie; dopóki istnieją referencje do typów, obiektów lub kontekstu, zwolnienie może się nie zakończyć. Wspólną bibliotekę atrybutów należy współdzielić z głównym kontekstem, inaczej identycznie nazwane typy mogą być różne.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Diagnostyka niepełnego ładowania typów:
+try { return asm.GetTypes(); }
+catch (ReflectionTypeLoadException ex)
+{
+    foreach (var e in ex.LoaderExceptions) Console.WriteLine(e);
+    return ex.Types.OfType&lt;Type&gt;().ToArray();
+}
+// Tylko jeśli wolno pominąć typy, których nie załadowano.</code></pre></div></details></article></section><section data-searchable id="members"><header class="sectionhead"><h2>04 · Właściwości, pola, metody</h2><p>Najczęściej: pobierz Info → sprawdź warunki → GetValue, SetValue albo Invoke.</p></header><article class="recipe" data-tags="PropertyType CanWrite SetValue GetValue FieldType"><h3>PropertyInfo / FieldInfo</h3><p class="desc">Właściwość i pole mają różne API. Typ wartości to PropertyType / FieldType.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>PropertyInfo p = t.GetProperty(&quot;Age&quot;)!;
+Type pt = p.PropertyType;
+object? old = p.GetValue(obj);
+p.SetValue(obj, 20); // wartość musi pasować do typu
+
+FieldInfo f = t.GetField(&quot;age&quot;)!;
+Type ft = f.FieldType;
+object? val = f.GetValue(obj);
+f.SetValue(obj, 20);</code></pre></div><p class=note><b>Uwaga:</b> CanWrite oznacza istnienie settera, niekoniecznie publicznego. Indexery wymagają indeksów. Dla statycznych członków przekaż null zamiast obiektu.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>foreach (var prop in t.GetProperties())
+{
+    if (prop.SetMethod?.IsPublic != true) continue;
+    if (prop.GetIndexParameters().Length != 0) continue;
+    if (prop.SetMethod.IsStatic) continue;
+    // Zwykła publiczna właściwość instancyjna z setterem.
+}</code></pre></div></details></article><article class="recipe" data-tags="Dictionary TryAdd OptionAttribute"><h3>GetOptions: atrybut → słownik metadanych</h3><p class="desc">W MiniArgs nazwa atrybutu jest kluczem, PropertyInfo wartością.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public static Dictionary&lt;string, PropertyInfo&gt; GetOptions(Type t)
+{
+    var result = new Dictionary&lt;string, PropertyInfo&gt;();
+    foreach (var p in t.GetProperties())
+    {
+        var a = p.GetCustomAttribute&lt;OptionAttribute&gt;();
+        if (a == null) continue;
+        if (!result.TryAdd(a.Name, p))
+            throw new InvalidOperationException();
+    }
+    return result;
+}</code></pre></div><p class=note><b>Uwaga:</b> Nie wpisuj p.Name zamiast a.Name. Pierwsze to nazwa właściwości w C#, drugie to nazwa nadana w atrybucie.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>if (result.ContainsKey(a.Name))
+    throw new InvalidOperationException();
+result.Add(a.Name, p);</code></pre></div></details></article><article class="recipe" data-tags="GetParameters ReturnType MethodInfo"><h3>MethodInfo: sygnatura i parametry</h3><p class="desc">Sprawdzasz typ zwracany, liczbę i typy argumentów, statyczność i generyczność.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>foreach (MethodInfo m in t.GetMethods())
+{
+    bool returnsVoid = m.ReturnType == typeof(void);
+    ParameterInfo[] ps = m.GetParameters();
+    bool noArgs = ps.Length == 0;
+    bool oneInt = ps.Length == 1 &amp;&amp; ps[0].ParameterType == typeof(int);
+    bool isStatic = m.IsStatic;
+    bool callable = !m.ContainsGenericParameters;
+    bool isSpecial = m.IsSpecialName; // np. get_X/set_X
+}</code></pre></div><p class=note><b>Uwaga:</b> Nie używaj GetProperties, jeśli atrybut oznacza metodę. PropertyInfo.GetMethod oznacza getter właściwości.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var m = t.GetMethod(&quot;Add&quot;, new[] { typeof(int), typeof(int) });
+// Przy przeciążeniach podaj typy parametrów.</code></pre></div></details></article><article class="recipe" data-tags="Invoke TargetInvocationException"><h3>Invoke: wywoływanie metody</h3><p class="desc">Pierwszy argument to obiekt docelowy, drugi to tablica argumentów. Dla statycznej metody pierwszy jest null.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>MethodInfo m = t.GetMethod(&quot;Add&quot;, new[] { typeof(int), typeof(int) })!;
+object? result = m.Invoke(obj, new object[] { 2, 3 });
+
+// Metoda instancyjna bez argumentów:
+method.Invoke(obj, null);
+// Statyczna bez argumentów:
+staticMethod.Invoke(null, null);
+// Statyczna z argumentami:
+staticMethod.Invoke(null, new object[] { &quot;text&quot; });</code></pre></div><p class=note><b>Uwaga:</b> Invoke zwraca object? (dla void: null). Nieobsłużony wyjątek z wnętrza metody jest zwykle opakowany w TargetInvocationException.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>try { method.Invoke(obj, args); }
+catch (TargetInvocationException ex)
+{
+    Console.WriteLine(ex.InnerException ?? ex);
+    throw; // zachowaj oryginalny wyjątek, jeśli tak wymaga zadanie
+}</code></pre></div></details></article><article class="recipe" data-tags="BindingFlags private public static inherited"><h3>BindingFlags — dostęp do private / static</h3><p class="desc">Przy jawnych flagach podaj zarówno widoczność, jak i Instance/Static.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var privateFields = t.GetFields(
+    BindingFlags.NonPublic | BindingFlags.Instance);
+var staticMethods = t.GetMethods(
+    BindingFlags.Public | BindingFlags.Static);
+var declared = t.GetProperties(
+    BindingFlags.Public | BindingFlags.NonPublic |
+    BindingFlags.Instance | BindingFlags.Static |
+    BindingFlags.DeclaredOnly);</code></pre></div><p class=note><b>Uwaga:</b> DeclaredOnly wyklucza dziedziczone składowe. FlattenHierarchy dotyczy dziedziczonych publicznych/protected statycznych członków; nie odkrywa prywatnych pól klas bazowych.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Prywatne pola całego łańcucha dziedziczenia:
+for (Type? x = t; x != null; x = x.BaseType)
+    foreach (var f in x.GetFields(BindingFlags.Instance |
+        BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+        Console.WriteLine(f.Name);</code></pre></div></details></article></section><section data-searchable id="construct"><header class="sectionhead"><h2>05 · Konstruktory i generyki</h2><p>Wybierz Activator, gdy typ jest znany dopiero w runtime; ConstructorInfo, gdy potrzebujesz konkretnego konstruktora.</p></header><article class="recipe" data-tags="Activator CreateInstance ConstructorInfo EmptyTypes"><h3>Tworzenie instancji</h3><p class="desc">Typ metadanych nie jest obiektem. Activator tworzy obiekt typu opisanego przez t.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>object obj = Activator.CreateInstance(t)!;
+T model = (T)Activator.CreateInstance(typeof(T))!;
+
+// Alternatywnie: jeśli masz constraint where T : new()
+// T model = new T();
+
+ConstructorInfo ctor = t.GetConstructor(Type.EmptyTypes)!;
+object instance = ctor.Invoke(Array.Empty&lt;object&gt;());
+
+// Konstruktor o konkretnej sygnaturze:
+var other = t.GetConstructor(new[] { typeof(string), typeof(int) })!;
+object person = other.Invoke(new object[] { &quot;Jan&quot;, 20 });</code></pre></div><p class=note><b>Uwaga:</b> GetConstructor(Type.EmptyTypes) sprawdza publiczny konstruktor bezparametrowy; nie jest ogólnym testem możliwości tworzenia wszystkich typów wartościowych.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Activator może sam dopasować konstruktor do argumentów:
+object instance = Activator.CreateInstance(t, &quot;Jan&quot;, 20)!;</code></pre></div></details></article><article class="recipe" data-tags="MakeGenericMethod MakeGenericType generic"><h3>Generyczne typy i metody</h3><p class="desc">Gdy T poznajesz dopiero w runtime, domykasz definicję metodą MakeGenericMethod lub MakeGenericType.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>Type listType = typeof(List&lt;&gt;).MakeGenericType(t);
+object list = Activator.CreateInstance(listType)!;
+
+// Factory.Create&lt;T&gt;() – publiczna statyczna bez przeciążeń
+MethodInfo def = typeof(Factory).GetMethod(&quot;Create&quot;)!;
+MethodInfo closed = def.MakeGenericMethod(t);
+object? result = closed.Invoke(null, null);</code></pre></div><p class=note><b>Uwaga:</b> MakeGenericMethod wymaga definicji metody generycznej. Ograniczenia where muszą być spełnione. Przy przeciążeniach wybierz właściwą metodę, np. po liczbie parametrów i argumentów generycznych.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var def = typeof(Factory).GetMethods().Single(m =&gt;
+    m.Name == &quot;Create&quot; &amp;&amp; m.IsGenericMethodDefinition &amp;&amp;
+    m.GetGenericArguments().Length == 1 &amp;&amp;
+    m.GetParameters().Length == 0);</code></pre></div></details></article><article class="recipe" data-tags="IParsable GetInterfaces GetGenericTypeDefinition"><h3>Czy implementuje IParsable&lt;T&gt;?</h3><p class="desc">SharpArgs dopuszcza string albo typ implementujący odpowiedni interfejs generyczny. Ta wersja wymaga IParsable&lt;Self&gt;.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>static bool IsParsable(Type t)
+{
+    return t == typeof(string) || t.GetInterfaces().Any(i =&gt;
+        i.IsGenericType &amp;&amp;
+        i.GetGenericTypeDefinition() == typeof(IParsable&lt;&gt;) &amp;&amp;
+        i.GetGenericArguments()[0] == t);
+}</code></pre></div><p class=note><b>Uwaga:</b> Jeśli polecenie wymaga dowolnego IParsable&lt;&gt;, usuń ostatni warunek. Nie używaj typeof(IParsable&lt;&gt;).IsAssignableFrom(t) do wykrywania otwartego interfejsu. .NET 7+.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Krótki wariant dla konkretnego domkniętego interfejsu:
+bool ok = t.GetInterfaces().Contains(typeof(IParsable&lt;int&gt;));</code></pre></div></details></article></section><section data-searchable id="parse"><header class="sectionhead"><h2>06 · Parsowanie i wypełnianie obiektów</h2><p>TypeCrafter wymaga dynamicznego TryParse oraz rekurencji. MiniArgs łączy parsowanie z SetValue. SharpArgs w etapie 4 wymaga flag, nie pełnego parsera opcji.</p></header><article class="recipe" data-tags="TryParse MakeByRefType out ParseException"><h3>TryParse z out T — uniwersalny wzorzec</h3><p class="desc">Szukaj dokładnej sygnatury publicznej metody statycznej. Refleksja zapisuje wynik out w tablicy args.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>static MethodInfo? FindTryParse(Type t)
+{
+    return t.GetMethod(&quot;TryParse&quot;,
+        BindingFlags.Public | BindingFlags.Static,
+        binder: null,
+        types: new[] { typeof(string), typeof(IFormatProvider),
+                       t.MakeByRefType() },
+        modifiers: null);
+}
+
+static object ParseValue(Type t, string value)
+{
+    if (t == typeof(string)) return value;
+    var m = FindTryParse(t);
+    if (m == null || m.ReturnType != typeof(bool))
+        throw new InvalidOperationException(&quot;No TryParse&quot;);
+    object?[] args = { value, CultureInfo.InvariantCulture, null };
+    bool ok = (bool)m.Invoke(null, args)!;
+    if (!ok) throw new FormatException($&quot;{value}: {t.Name}&quot;);
+    return args[2]!; // out T, a NIE wynik Invoke (bool)
+}</code></pre></div><p class=note><b>Uwaga:</b> W TypeCrafter zastąp FormatException wymaganym ParseException. Kulturę dopasuj do polecenia. Niektóre typy mają tylko TryParse(string, out T) lub jawnie implementują IParsable.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Wariant starszej sygnatury:
+var m = t.GetMethod(&quot;TryParse&quot;, BindingFlags.Public | BindingFlags.Static,
+    null, new[] { typeof(string), t.MakeByRefType() }, null);
+object?[] args = { text, null };
+if (m != null &amp;&amp; (bool)m.Invoke(null, args)!)
+    return args[1]!;</code></pre></div></details></article><article class="recipe" data-tags="IParsable Convert.ChangeType Enum Parse"><h3>Alternatywa: generyczna metoda IParsable&lt;T&gt;</h3><p class="desc">Obsługuje także jawne implementacje statycznego interfejsu. Użyj, jeśli polecenie nie wymusza bezpośredniego wyszukania TryParse.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>static object ParseGeneric&lt;T&gt;(string text) where T : IParsable&lt;T&gt;
+{
+    if (!T.TryParse(text, CultureInfo.InvariantCulture, out T? value))
+        throw new FormatException(text);
+    return value!;
+}
+
+// Wewnątrz klasy Parser zawierającej powyższą metodę:
+var def = typeof(Parser).GetMethod(&quot;ParseGeneric&quot;,
+    BindingFlags.Static | BindingFlags.NonPublic)!;
+var closed = def.MakeGenericMethod(t);
+object result = closed.Invoke(null, new object[] { text })!;</code></pre></div><p class=note><b>Uwaga:</b> Metodę generyczną domykaj dopiero po sprawdzeniu zgodności. Błędy z wnętrza Invoke są opakowane.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Prosta alternatywa dla typów obsługujących IConvertible:
+object? v = Convert.ChangeType(text, t, CultureInfo.InvariantCulture);
+// Enum:
+object e = Enum.Parse(t, text, ignoreCase: true);
+// Nie zastępują dowolnego IParsable&lt;T&gt;.</code></pre></div></details></article><article class="recipe" data-tags="TypeCrafter CraftInstance recursive"><h3>TypeCrafter: rekurencyjne tworzenie</h3><p class="desc">Szkielet zgodny z główną logiką oficjalnego przykładu: string, TryParse, obiekt złożony. Korzysta z powyższych helperów.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public static T CraftInstance&lt;T&gt;() =&gt; (T)Craft(typeof(T));
+
+static object Craft(Type t)
+{
+    var ctor = t.GetConstructor(Type.EmptyTypes);
+    if (ctor == null) throw new InvalidOperationException(t.Name);
+    object obj = ctor.Invoke(Array.Empty&lt;object&gt;());
+
+    foreach (var p in t.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+    {
+        if (p.SetMethod?.IsPublic != true || p.GetIndexParameters().Length != 0)
+            continue; // tylko ustawialne, zwykłe właściwości
+        Type pt = p.PropertyType;
+        object value;
+        if (pt == typeof(string) || FindTryParse(pt) != null)
+        {
+            Console.Write($&quot;{p.Name}: &quot;);
+            value = ParseValue(pt, Console.ReadLine() ?? &quot;&quot;);
+        }
+        else
+        {
+            value = Craft(pt); // rekurencja dla zagnieżdżonej klasy
+        }
+        p.SetValue(obj, value);
+    }
+    return obj;
+}</code></pre></div><p class=note><b>Uwaga:</b> Wersja demonstracyjna dla modeli z przykładu. Dla jawnego IParsable lub tylko dwuargumentowego TryParse użyj odpowiednich alternatyw wyżej. Obsłuż wymagany ParseException, a przy modelach cyklicznych ogranicz rekurencję.</p></article><article class="recipe" data-tags="MiniArgs Fill SetValue Validate"><h3>MiniArgs: Fill i Validate</h3><p class="desc">Własne ćwiczenie z rozmowy. Łączysz gotowe GetOptions, IsParsable oraz ParseValue.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public static void Validate(Type t)
+{
+    foreach (var p in GetOptions(t).Values)
+    {
+        if (p.SetMethod?.IsPublic != true ||
+            p.GetIndexParameters().Length != 0 || p.SetMethod.IsStatic)
+            throw new InvalidOperationException();
+        if (!IsParsable(p.PropertyType))
+            throw new InvalidOperationException();
+    }
+}
+
+public static void Fill(object obj, Dictionary&lt;string, string&gt; args)
+{
+    Type t = obj.GetType();
+    Validate(t);
+    var options = GetOptions(t);
+    foreach (var pair in args)
+    {
+        if (!options.TryGetValue(pair.Key, out var p))
+            throw new InvalidOperationException(&quot;Unknown option&quot;);
+        object value = ParseValue(p.PropertyType, pair.Value);
+        p.SetValue(obj, value);
+    }
+}</code></pre></div><p class=note><b>Uwaga:</b> To wariant ćwiczeniowy, nie oficjalne API SharpArgs. W zadaniu z obsługą błędów w kolekcji nie rzucaj wyjątku przy każdym nieznanym argumencie.</p></article></section><section data-searchable id="sharp"><header class="sectionhead"><h2>07 · SharpArgs — oficjalny przykład</h2><p>Cztery etapy: atrybuty, walidacja, skanowanie assembly i parsowanie flag. Przykładowe wzorce, nie gotowy zamiennik plików z repozytorium.</p></header><article class="recipe" data-tags="FlagAttribute OptionAttribute Short Long"><h3>Flag i Option — atrybuty</h3><p class="desc">Oba dotyczą właściwości. Id i Short są pozycyjne; Long, Help oraz pozostałe pola Option są nazwane.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>[AttributeUsage(AttributeTargets.Property)]
+public class FlagAttribute : Attribute
+{
+    public string Id { get; }
+    public char Short { get; }
+    public string? Long { get; set; }
+    public string? Help { get; set; }
+    public FlagAttribute(string id, char @short)
+    { Id = id; Short = @short; }
+}
+
+[AttributeUsage(AttributeTargets.Property)]
+public class OptionAttribute : Attribute
+{
+    public string Id { get; }
+    public char Short { get; }
+    public string? Long { get; set; }
+    public string? Help { get; set; }
+    public string? Default { get; set; }
+    public bool Required { get; set; } = true;
+    public OptionAttribute(string id, char @short)
+    { Id = id; Short = @short; }
+}</code></pre></div><p class=note><b>Uwaga:</b> To inny OptionAttribute niż w naszym MiniArgs. Nie mieszaj tych klas w jednym projekcie. @short pozwala użyć słowa kluczowego jako nazwy parametru.</p></article><article class="recipe" data-tags="ValidateFlags ValidateOptions FindDuplicates"><h3>Walidacja flag i opcji</h3><p class="desc">Flagi muszą mieć typ bool i unikalne krótkie nazwy; opcje string lub IParsable. W oficjalnym zadaniu użyj dostarczonych wyjątków i FindDuplicates.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Wewnątrz klasy SharpOptions, fragment logiki:
+var shorts = new List&lt;string&gt;();
+foreach (var p in GetType().GetProperties())
+{
+    var a = p.GetCustomAttribute&lt;FlagAttribute&gt;();
+    if (a == null) continue;
+    if (p.PropertyType != typeof(bool))
+        throw new InvalidOperationException(p.Name); // zamień na InvalidTypeException
+    shorts.Add(a.Short.ToString());
+}
+var duplicates = shorts.FindDuplicates(); // gotowy helper
+
+// ValidateOptions:
+foreach (var p in GetType().GetProperties())
+{
+    if (p.GetCustomAttribute&lt;OptionAttribute&gt;() == null) continue;
+    if (!IsParsable(p.PropertyType))
+        throw new InvalidOperationException(p.Name); // zamień na InvalidTypeException
+}</code></pre></div><p class=note><b>Uwaga:</b> Po pobraniu duplicates zgłoś DuplicateValuesException&lt;string&gt; zgodnie z konstruktorem ze szkieletu. To fragmenty, nie kompletne oficjalne metody.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Uniwersalna alternatywa, gdy nie ma gotowego FindDuplicates:
+var duplicates = shorts.GroupBy(x =&gt; x)
+    .Where(g =&gt; g.Count() &gt; 1).Select(g =&gt; g.Key).ToArray();
+if (duplicates.Length != 0) throw new InvalidOperationException();</code></pre></div></details></article><article class="recipe" data-tags="AggregateException SharpArgsException assembly"><h3>Walidacja wszystkich modeli i zbieranie wyjątków</h3><p class="desc">Skanowanie assembly; nie kończ po pierwszym błędzie walidacji.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public static void ValidateAssembly(Assembly asm)
+{
+    var errors = new List&lt;Exception&gt;();
+    foreach (var t in asm.GetTypes())
+    {
+        if (!t.IsSubclassOf(typeof(SharpOptions))) continue;
+        if (t.IsAbstract || t.ContainsGenericParameters) continue;
+        try
+        {
+            var model = (SharpOptions)Activator.CreateInstance(t)!;
+            model.ValidateModel();
+        }
+        catch (SharpArgsException ex) { errors.Add(ex); }
+    }
+    if (errors.Count &gt; 0) throw new AggregateException(errors);
+}
+// W Main: ValidateAssembly(Assembly.GetExecutingAssembly());</code></pre></div><p class=note><b>Uwaga:</b> Dopasuj nazwę i sygnaturę metody do startera. Przechwytuj SharpArgsException, nie wszystkie wyjątki. Jeśli konstruktor sam wywołuje walidację, jego wyjątek może być opakowany przez refleksję.</p></article><article class="recipe" data-tags="SharpParser ParseResult Unknown option"><h3>Parsowanie flag — krótka i długa forma</h3><p class="desc">Etap 4 oficjalnego zadania dotyczy flag. Zbieraj błędy zamiast kończyć przy pierwszym nieznanym argumencie.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Fragment metody Parse&lt;T&gt;(string[] args):
+T model = (T)Activator.CreateInstance(typeof(T))!;
+var flags = new Dictionary&lt;string, PropertyInfo&gt;();
+foreach (var p in typeof(T).GetProperties())
+{
+    var a = p.GetCustomAttribute&lt;FlagAttribute&gt;();
+    if (a == null) continue;
+    flags.Add(&quot;-&quot; + a.Short, p);
+    if (!string.IsNullOrEmpty(a.Long))
+        flags.Add(&quot;--&quot; + a.Long, p);
+}
+var errors = new List&lt;string&gt;();
+foreach (string arg in args)
+{
+    if (flags.TryGetValue(arg, out var p))
+        p.SetValue(model, true);
+    else
+        errors.Add($&quot;Unknown option: {arg}.&quot;);
+}
+// Zwróć ParseResult&lt;T&gt; zgodnie z jego gotowym API. </code></pre></div><p class=note><b>Uwaga:</b> Sprawdź API ParseResult&lt;T&gt; i obsługę kolizji w dostarczonym projekcie. Nie dodawaj obsługi wartości Option, jeśli etap wymaga tylko flag.</p></article></section><section data-searchable id="tests"><header class="sectionhead"><h2>08 · MiniTest i PluginManager</h2><p>Wykrywanie metod, sortowanie, parametry testów, cykl przygotowanie–test–sprzątanie. Wzorce można łączyć.</p></header><article class="recipe" data-tags="Plugin Validate Execute return"><h3>PluginManager: Validate i Execute</h3><p class="desc">Ćwiczenie z rozmowy: metoda z Command ma zwracać void, nie mieć parametrów, a nazwy są unikalne.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public void Validate()
+{
+    var names = new HashSet&lt;string&gt;();
+    foreach (var m in GetType().GetMethods())
+    {
+        var a = m.GetCustomAttribute&lt;CommandAttribute&gt;();
+        if (a == null) continue;
+        if (m.ReturnType != typeof(void) ||
+            m.GetParameters().Length != 0 || !names.Add(a.Name))
+            throw new InvalidOperationException();
+    }
+}
+
+public static void Execute(Plugin plugin, string name)
+{
+    foreach (var m in plugin.GetType().GetMethods())
+    {
+        var a = m.GetCustomAttribute&lt;CommandAttribute&gt;();
+        if (a == null || a.Name != name || !a.Enabled) continue;
+        m.Invoke(plugin, null);
+        return; // inaczej zawsze dojdziesz do throw!
+    }
+    throw new InvalidOperationException();
+}</code></pre></div><p class=note><b>Uwaga:</b> Validate należy do Plugin, Execute do PluginManager. Jeśli zadanie dopuszcza metody generyczne, dołóż filtr !m.ContainsGenericParameters przed wywołaniem.</p></article><article class="recipe" data-tags="TestClass TestMethod Priority DataRow"><h3>MiniTest: wykrywanie, sortowanie, dane</h3><p class="desc">Atrybuty TestClass, TestMethod, BeforeEach, AfterEach, Priority, DataRow, Description. Priorytet domyślny 0, mniejszy pierwszy.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>foreach (Type t in asm.GetTypes())
+{
+    if (!t.IsDefined(typeof(TestClassAttribute))) continue;
+    if (t.IsAbstract || t.ContainsGenericParameters ||
+        t.GetConstructor(Type.EmptyTypes) == null) continue;
+
+    var tests = t.GetMethods()
+        .Where(m =&gt; m.IsDefined(typeof(TestMethodAttribute)))
+        .OrderBy(m =&gt; m.GetCustomAttribute&lt;PriorityAttribute&gt;()?.Priority ?? 0)
+        .ThenBy(m =&gt; m.Name, StringComparer.Ordinal);
+
+    foreach (var test in tests)
+    {
+        var rows = test.GetCustomAttributes&lt;DataRowAttribute&gt;().ToArray();
+        if (rows.Length == 0)
+            RunCase(t, test, Array.Empty&lt;object?&gt;());
+        else
+            foreach (var row in rows) RunCase(t, test, row.Data);
+    }
+}</code></pre></div><p class=note><b>Uwaga:</b> Priority i Data to przykładowe nazwy właściwości. Dostosuj je do atrybutów startowych. Każdy DataRow jest osobnym testem. Brak danych nie jest podstawą do wywołania metody wymagającej argumentów.</p></article><article class="recipe" data-tags="BeforeEach AfterEach Invoke tests"><h3>MiniTest: uruchomienie przypadku</h3><p class="desc">Przykład jednego przypadku testowego. Zliczaj wynik w wywołującym runnerze; sprawdź konfigurację i ostrzegaj.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>static bool Compatible(ParameterInfo[] ps, object?[] args)
+{
+    if (ps.Length != args.Length) return false;
+    for (int i = 0; i &lt; ps.Length; i++)
+    {
+        Type t = ps[i].ParameterType;
+        if (args[i] == null)
+        {
+            if (t.IsValueType &amp;&amp; Nullable.GetUnderlyingType(t) == null)
+                return false;
+        }
+        else if (!(Nullable.GetUnderlyingType(t) ?? t).IsInstanceOfType(args[i]))
+            return false;
+    }
+    return true;
+}
+
+static void RunCase(Type t, MethodInfo test, object?[] args)
+{
+    if (test.ContainsGenericParameters || !Compatible(test.GetParameters(), args))
+    { Console.WriteLine(&quot;WARNING: bad test data&quot;); return; }
+    var obj = Activator.CreateInstance(t)!;
+    var before = t.GetMethods().Where(m =&gt; m.IsDefined(typeof(BeforeEachAttribute)));
+    var after = t.GetMethods().Where(m =&gt; m.IsDefined(typeof(AfterEachAttribute)));
+    var errors = new List&lt;Exception&gt;();
+    try
+    {
+        foreach (var m in before) m.Invoke(obj, null);
+        test.Invoke(obj, args);
+    }
+    catch (Exception ex) { errors.Add(ex.InnerException ?? ex); }
+    finally
+    {
+        foreach (var m in after)
+        {
+            try { m.Invoke(obj, null); }
+            catch (Exception ex) { errors.Add(ex.InnerException ?? ex); }
+        }
+    }
+    Console.WriteLine(errors.Count == 0 ? &quot;PASSED&quot; : &quot;FAILED&quot;);
+    foreach (var e in errors) Console.WriteLine(e.Message);
+}</code></pre></div><p class=note><b>Uwaga:</b> Dodatkowo zweryfikuj sygnatury hooków (bez argumentów), opisy, ostrzeżenia, kolory oraz podsumowania wymagane w MiniTest. Compatible celowo stosuje ścisłe dopasowanie bez konwersji liczbowych i ref/out.</p></article><article class="recipe" data-tags="Assert EqualityComparer ThrowsException"><h3>Asercje i testowanie singletona</h3><p class="desc">MiniTest wymaga własnego AssertionException. EqualityComparer obsługuje null oraz porównania generyczne.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>public static void AreEqual&lt;T&gt;(T expected, T actual, string message = &quot;&quot;)
+{
+    if (!EqualityComparer&lt;T&gt;.Default.Equals(expected, actual))
+        throw new AssertionException($&quot;Expected {expected}; got {actual}. {message}&quot;);
+}
+
+public static void ThrowsException&lt;TException&gt;(Action action, string message = &quot;&quot;)
+    where TException : Exception
+{
+    try { action(); }
+    catch (Exception ex)
+    {
+        if (ex.GetType() == typeof(TException)) return;
+        throw new AssertionException($&quot;Unexpected {ex.GetType()}. {message}&quot;);
+    }
+    throw new AssertionException($&quot;No exception. {message}&quot;);
+}</code></pre></div><p class=note><b>Uwaga:</b> Jeśli akceptowane są również podtypy wyjątku, użyj ex is TException. Nie umieszczaj własnego throw za brakiem wyjątku wewnątrz try, bo możesz przypadkiem złapać własną asercję.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Singleton (np. xUnit):
+Assert.Same(container.Resolve(typeof(ILogger)), container.Resolve(typeof(ILogger)));
+// Transient:
+// Assert.NotSame(...);</code></pre></div></details></article></section><section data-searchable id="collections"><header class="sectionhead"><h2>09 · Kolekcje, LINQ, błędy</h2><p>Małe gotowce do najczęstszych operacji niezależnych od refleksji.</p></header><article class="recipe" data-tags="TryGetValue TryAdd ContainsKey HashSet"><h3>Dictionary i HashSet</h3><p class="desc">TryAdd i Add zwracają bool, więc łatwo wykrywać duplikaty. TryGetValue odczytuje bez KeyNotFoundException.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var map = new Dictionary&lt;string, PropertyInfo&gt;();
+if (!map.TryAdd(key, p)) throw new InvalidOperationException();
+if (map.TryGetValue(key, out var found)) Console.WriteLine(found.Name);
+
+var names = new HashSet&lt;string&gt;();
+if (!names.Add(key)) throw new InvalidOperationException();
+
+// Nadpisanie lub dodanie (NIE wykrywa duplikatów):
+map[key] = p;</code></pre></div><p class=note><b>Uwaga:</b> Nie myl Add w Dictionary (void, wyjątek przy duplikacie) z Add w HashSet (bool).</p></article><article class="recipe" data-tags="LINQ Where Select GroupBy Single"><h3>LINQ — zamienniki pętli</h3><p class="desc">Praktyczne operacje przy wyszukiwaniu i walidacji.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>var marked = t.GetMethods().Where(m =&gt; m.IsDefined(typeof(CommandAttribute)));
+var names = marked.Select(m =&gt; m.Name).ToList();
+bool any = names.Any(n =&gt; n == &quot;Run&quot;);
+bool all = names.All(n =&gt; n.Length &gt; 0);
+var first = marked.FirstOrDefault(); // null, gdy brak
+var only = marked.Single();          // wyjątek, gdy liczba != 1
+var duplicates = names.GroupBy(n =&gt; n)
+    .Where(g =&gt; g.Count() &gt; 1).Select(g =&gt; g.Key).ToArray();
+var sorted = names.OrderBy(n =&gt; n).ToArray();</code></pre></div><p class=note><b>Uwaga:</b> Where filtruje, Select transformuje, Any sprawdza istnienie. ToDictionary rzuca przy zduplikowanym kluczu. LINQ często wykonuje się dopiero przy enumeracji; ToArray/ToList materializuje.</p><details class="alt"><summary>Alternatywa / dodatkowy wariant</summary><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>// Bez LINQ, gdy prościej:
+foreach (var m in t.GetMethods())
+    if (m.Name == &quot;Run&quot;) { /* ... */ break; }</code></pre></div></details></article><article class="recipe" data-tags="debug CS1061 CS1503 errors"><h3>Diagnostyka czerwonych podkreśleń</h3><p class="desc">Czytaj typ pod kursorem. Przy błędach kompilacji odpal dotnet build, nie zgaduj z samego koloru.</p><div class="codewrap"><button class="copy" type="button">Kopiuj</button><pre><code>Console.WriteLine(t.FullName);
+Console.WriteLine(p.PropertyType);
+Console.WriteLine(m.ReturnType);
+foreach (var param in m.GetParameters())
+    Console.WriteLine($&quot;{param.Name}: {param.ParameterType}&quot;);
+
+// Wyjątki z refleksji:
+catch (TargetInvocationException ex)
+{
+    Console.WriteLine(ex.InnerException ?? ex);
+    throw;
+}</code></pre></div><p class=note><b>Uwaga:</b> Najczęstsze: GetCustomAttributes zamiast GetCustomAttribute; if(attr) zamiast attr == null; typeof(obj) zamiast obj.GetType(); odwrotny IsAssignableFrom; brak return po Invoke; zła nazwa członka rejestracji; null z GetMethod; błędna liczba argumentów.</p></article></section><div class="sources footer" id="sources"><h2>Źródła i ograniczenia</h2><ul><li><a href="https://csharp.mini.pw.edu.pl/pl/labs/07.assembly-reflection/">Tutorial 7: Zestawy, refleksja</a> — oficjalna strona MiNI PW</li><li><a href="https://csharp.mini.pw.edu.pl/pl/labs/07.assembly-reflection/example1/">TypeCrafter</a> — oficjalna strona MiNI PW</li><li><a href="https://csharp.mini.pw.edu.pl/pl/labs/07.assembly-reflection/example2/">MiniTest</a> — oficjalna strona MiNI PW</li><li><a href="https://csharp.mini.pw.edu.pl/pl/labs/07.assembly-reflection/example3/">SharpArgs</a> — oficjalna strona MiNI PW</li><li>MiniDI: zdjęcie polecenia z rozmowy, 11.12.2026. PluginManager i MiniArgs: ćwiczenia autorskie z rozmowy.</li></ul><p>Fragmenty kodu są autorskimi wzorcami do adaptacji, a nie kopią oficjalnych rozwiązań. Nazwy pól rejestracji MiniDI, konstruktorów wyjątków i API ParseResult wymagają sprawdzenia w szkielecie. Kod C# nie był kompilowany w oryginalnych projektach. Warianty IParsable wymagają .NET 7+. Poszczególne fragmenty są niezależne — nie wklejaj wszystkich do jednego pliku.</p></div></main></div><script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];const input=$('#q'), cards=$$('.recipe');let normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');function filter(){let terms=normalize(input.value.trim()).split(/\s+/).filter(Boolean);let n=0;cards.forEach(c=>{let text=normalize(c.textContent+' '+c.dataset.tags);let ok=terms.every(t=>text.includes(t));c.classList.toggle('hidden',!ok);if(ok)n++});$$('main section[data-searchable]').forEach(s=>s.classList.toggle('hidden',!s.querySelector('.recipe:not(.hidden)')));$('#count').textContent=n+' / '+cards.length;$('#noresults').hidden=n!==0;}input.addEventListener('input',filter);$('#clear').onclick=()=>{input.value='';filter();input.focus()};document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();input.focus()}if(e.key==='Escape'){input.value='';filter();input.blur()}});$$('aside a,.quick a').forEach(a=>a.addEventListener('click',()=>{input.value='';filter()}));$('#theme').onclick=()=>{document.documentElement.classList.toggle('dark');try{localStorage.setItem('lab7-theme',document.documentElement.classList.contains('dark')?'dark':'light')}catch(e){}};try{if(localStorage.getItem('lab7-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){};$('#expand').onclick=()=>{let ds=$$('details.alt');let open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$('#expand').textContent=open?'Zwiń warianty':'Rozwiń warianty'};$$('.copy').forEach(b=>b.onclick=async()=>{let s=b.parentElement.querySelector('code').textContent;try{await navigator.clipboard.writeText(s)}catch(e){let ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();let ok=document.execCommand('copy');ta.remove();if(!ok){b.textContent='Zaznacz kod';return}}b.textContent='Skopiowano';setTimeout(()=>b.textContent='Kopiuj',1200)});function highlight(code){let raw=code.textContent;let tokens=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:public|private|protected|internal|static|readonly|class|abstract|sealed|new|var|void|bool|string|object|int|return|foreach|for|if|else|throw|try|catch|finally|continue|break|true|false|null|typeof|where|out|ref|in|is|as|params|using)\b)/g;let at=0;let frag=document.createDocumentFragment();for(let m of raw.matchAll(tokens)){frag.append(document.createTextNode(raw.slice(at,m.index)));let s=document.createElement('span');s.className=m[0].startsWith('//')?'comment':m[0].startsWith('"')?'str':'kw';s.textContent=m[0];frag.append(s);at=m.index+m[0].length}frag.append(document.createTextNode(raw.slice(at)));code.replaceChildren(frag)}$$('pre code').forEach(highlight);filter();</script></body></html>
